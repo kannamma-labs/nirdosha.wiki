@@ -20,4 +20,4 @@
 - [FAQ](FAQ)
 
 ---
-[← Back to README](https://github.com/arunsoman/nirdosha#readme)
+[← Back to README](https://github.com/kannamma-labs/nirdosha#readme)

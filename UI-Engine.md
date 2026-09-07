@@ -61,19 +61,73 @@ dashboard {
   (`redact_gated_fields`, `check_edit_gates`, `check_field_validations`);
   the client-side version is cosmetic convenience only.
 - Tracked-but-not-wired (see
-  [`compiler/UI_DSL_TODO.md`](https://github.com/arunsoman/nirdosha/blob/main/compiler/UI_DSL_TODO.md)):
+  [`compiler/UI_DSL_TODO.md`](https://github.com/kannamma-labs/nirdosha/blob/main/crates/compiler/UI_DSL_TODO.md)):
   `paginate`, `searchable`/`sortable` as *DSL keys* — `nirdosha serve --db`
   already provides real sorting/search/pagination unconditionally per
   struct via its own table route, independent of these two keys.
-- Deliberately closed, not gaps: one chart type (inline-SVG bar chart, no
-  line/scatter/heatmap/treemap/geo/3D, no Recharts/D3/Victory dependency),
-  four fixed built-in animations (`fade-in`/`slide-up`/`scale-in`/`pop`,
-  no custom transitions or Framer-Motion-style gesture/physics motion),
-  and a fixed seven-kind form-control set (text/number/checkbox/select/
-  struct/readonly/date — no rich text editor, color picker, drag-drop
-  upload preview, autocomplete, calendar/scheduler, or signature pad). See
-  `compiler/UI_DSL_TODO.md`'s "Deliberate non-goals" section for the full
-  rationale.
+- Deliberately closed, not a fixed ceiling: four built-in chart shapes
+  (inline-SVG `bar_chart`/`graph`/`heatmap`/`timeline`, no Recharts/D3/
+  Victory dependency) are joined by `render: "chart"` — a bounded
+  grammar-of-graphics config, not a fifth hardcoded shape — and, if that
+  still isn't enough, a Rust crate can contribute an entirely new
+  `layout` widget kind. See "Extending the catalog" below. Four fixed
+  built-in animations (`fade-in`/`slide-up`/`scale-in`/`pop`, no custom
+  transitions or Framer-Motion-style gesture/physics motion) and a fixed
+  seven-kind form-control set (text/number/checkbox/select/struct/
+  readonly/date — no rich text editor, color picker, drag-drop upload
+  preview, autocomplete, calendar/scheduler, or signature pad) remain
+  genuinely closed, not yet extensible the same way. See
+  `crates/compiler/UI_DSL_TODO.md`'s "Deliberate non-goals" section for
+  the full rationale.
+
+## Extending the catalog
+
+Two ways to grow the chart/component vocabulary above, both still fully
+closed and typechecked — no arbitrary markup, no runtime registration,
+nothing an agent or a served request can add on its own.
+
+**`render: "chart"`** — a grammar-of-graphics config (`mark` ×
+`encode <channel>`) for chart shapes the four fixed ones don't cover,
+additive alongside them (also wired into workspace `panel { ... }`,
+same grammar):
+
+```nirdosha
+dashboard {
+    visual "Revenue by month" -> chart_revenue_by_month {
+        render: "chart"
+        mark: "bar"
+        encode x { field: "month" type: "temporal" }
+        encode y { field: "amount" type: "quantitative" aggregate: "sum" }
+    }
+}
+```
+
+**A Rust crate contributing a new `layout` widget kind** — for
+something no chart shape covers at all. `nirdosha emit-ui
+--manifest-path <Cargo.toml>` (or an auto-detected `Cargo.toml` sitting
+next to the `.nir` file) discovers any dependency tagged
+`[package.metadata.nirdosha] kind = "nir-ui-component"` in the app's own
+`Cargo.toml` and links its JS automatically — no hand-written Rust
+glue needed for the common case:
+
+```nirdosha
+layout {
+    sparkline { source: recent_sales_totals field: "amount" }
+}
+```
+
+Both resolve entirely at `nirdosha build`/`emit-ui` time — before the
+compiled artifact exists, let alone before an agent ever talks to it.
+There's no admin API, no hot-reload, no runtime negotiation that adds
+or changes a component after that point: growing the catalog is a human
+adding a reviewed Cargo dependency once, never something reachable from
+a served request or a chat turn. See
+[`rfcs/0009`](https://github.com/kannamma-labs/nirdosha/blob/main/rfcs/0009-ui-catalog-extensibility.md)
+for the full design, the real reference plugin crate
+(`crates/ui-plugin-example-sparkline`), and exactly what's shipped vs.
+still open — widening a component past a single `layout` widget kind
+to a full typed catalog entry, and Cargo-driven discovery for *native
+builtins* (a different, harder problem), both remain future work.
 
 ## Design tokens: `--theme`
 

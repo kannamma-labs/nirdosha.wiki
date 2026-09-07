@@ -1,7 +1,7 @@
 # Getting Started
 
 **Don't want to learn the syntax first?** Paste
-[`agent-skills/nirdosha/paste-anywhere-prompt.md`](https://github.com/arunsoman/nirdosha/blob/main/agent-skills/nirdosha/paste-anywhere-prompt.md)
+[`agent-skills/nirdosha/paste-anywhere-prompt.md`](https://github.com/kannamma-labs/nirdosha/blob/main/agent-skills/nirdosha/paste-anywhere-prompt.md)
 into any LLM chat (ChatGPT, Claude.ai, Gemini, ...), describe what you want
 in plain English, and it writes the `.nir` code for you — no install
 needed for that step. See [LLM Integration](LLM-Integration) for what
@@ -12,12 +12,12 @@ code it hands you back.
 
 ```sh
 # macOS / Linux
-curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/arunsoman/nirdosha/main/scripts/install.sh | sh
+curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/kannamma-labs/nirdosha/main/scripts/install.sh | sh
 ```
 
 ```powershell
 # Windows
-irm https://raw.githubusercontent.com/arunsoman/nirdosha/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/kannamma-labs/nirdosha/main/scripts/install.ps1 | iex
 ```
 
 Prebuilt binaries: Linux x86_64 and Windows x86_64 have Z3 statically
@@ -25,11 +25,11 @@ vendored — nothing to install first, no linker errors. macOS binaries link
 the *system* Z3 instead (`brew install z3` first) — `z3-src` 416.0.2
 doesn't compile against the AppleClang on current macOS toolchains, a real
 upstream incompatibility, not a packaging choice; tracked in
-[`PUBLIC_ROADMAP.md`](https://github.com/arunsoman/nirdosha/blob/main/PUBLIC_ROADMAP.md).
+[`PUBLIC_ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PUBLIC_ROADMAP.md).
 `clang` is only needed later, and only on the machine running `nirdosha
 build`/`emit-llvm` (native codegen); interpreting, `emit-ui`, and `serve`
 all work straight out of the download on every platform. See
-[GitHub Releases](https://github.com/arunsoman/nirdosha/releases) to
+[GitHub Releases](https://github.com/kannamma-labs/nirdosha/releases) to
 download a binary directly instead of piping the script.
 
 **Windows is untested.** The compiled `tcp`/`tcp_listener` runtime was
@@ -41,7 +41,7 @@ Please report an issue if something doesn't work on Windows.
 ## Get the examples
 
 ```sh
-git clone https://github.com/arunsoman/nirdosha.git
+git clone https://github.com/kannamma-labs/nirdosha.git
 cd nirdosha
 ```
 
@@ -130,11 +130,11 @@ nirdosha examples/broken.nir --format=json   # Diagnostic JSON on failure
 
 ## Explore the language
 
-- **Full feature reference**: [`LANGUAGE.md`](https://github.com/arunsoman/nirdosha/blob/main/LANGUAGE.md)
-- **Full grammar**: [`GRAMMAR.md`](https://github.com/arunsoman/nirdosha/blob/main/GRAMMAR.md)
-- **Design rationale**: [`goal.md`](https://github.com/arunsoman/nirdosha/blob/main/goal.md), [`Nirdosha_Unified_Plan.md`](https://github.com/arunsoman/nirdosha/blob/main/Nirdosha_Unified_Plan.md) — see also [Design Philosophy](Design-Philosophy)
-- **Sandboxing**: [`SANDBOXING.md`](https://github.com/arunsoman/nirdosha/blob/main/SANDBOXING.md) · **Transactions**: [`TRANSACT.md`](https://github.com/arunsoman/nirdosha/blob/main/TRANSACT.md)
-- **Agent API**: [`nirdosha-agent-api.md`](https://github.com/arunsoman/nirdosha/blob/main/nirdosha-agent-api.md) — see also [LLM Integration](LLM-Integration)
+- **Full feature reference**: [`LANGUAGE.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/LANGUAGE.md)
+- **Full grammar**: [`GRAMMAR.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/GRAMMAR.md)
+- **Design rationale**: [`goal.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/goal.md), [`Nirdosha_Unified_Plan.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/Nirdosha_Unified_Plan.md) — see also [Design Philosophy](Design-Philosophy)
+- **Sandboxing**: [`SANDBOXING.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/SANDBOXING.md) · **Transactions**: [`TRANSACT.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/TRANSACT.md)
+- **Agent API**: [`nirdosha-agent-api.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/nirdosha-agent-api.md) — see also [LLM Integration](LLM-Integration)
 
 Start small (`hello.nir` → `factorial.nir` → `ownership.nir` →
 `borrow.nir`), then concurrency (`threads.nir`, `channels.nir`,

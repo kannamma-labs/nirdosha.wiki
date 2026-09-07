@@ -1,7 +1,7 @@
 # Language Features
 
 Mined from the actual implementation (`compiler/src/`), not the design
-docs — see [`LANGUAGE.md`](https://github.com/arunsoman/nirdosha/blob/main/LANGUAGE.md)
+docs — see [`LANGUAGE.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/LANGUAGE.md)
 for the authoritative reference and [Architecture](Architecture) for where
 each check below actually runs in the pipeline.
 
@@ -106,7 +106,7 @@ also declare `owner: role(...)`/`claim(...)` (who may fire its outgoing
 events, checked per-instance at runtime, not statically) and `label:
 "..."` — `nirdosha serve`/`emit-ui` render a generated "Workflows" nav
 section from these. Full grammar and runtime protocol in
-[`WORKFLOW.md`](https://github.com/arunsoman/nirdosha/blob/main/WORKFLOW.md).
+[`WORKFLOW.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/WORKFLOW.md).
 
 ## Data types & generics
 
@@ -134,9 +134,9 @@ linalg feature set is modeled on Julia and is now **compiled** (see
 (`connect`), `tcp_listener` (`listen`/`accept`/`stop`), JSON, a `db`
 builtin (SQLite via `rusqlite`, or Postgres via `postgres`/
 `postgres-native-tls` — picked by `db_connect`'s own connection-string
-scheme, see [`PROTOLANG_PORT.md`](https://github.com/arunsoman/nirdosha/blob/main/PROTOLANG_PORT.md)'s
+scheme, see [`PROTOLANG_PORT.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PROTOLANG_PORT.md)'s
 "Locked design 5: DB"), `transact` semantics (see
-[`TRANSACT.md`](https://github.com/arunsoman/nirdosha/blob/main/TRANSACT.md))
+[`TRANSACT.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/TRANSACT.md))
 including cross-process transactions, and a `redis`-backed message queue.
 
 ## Structured diagnostics

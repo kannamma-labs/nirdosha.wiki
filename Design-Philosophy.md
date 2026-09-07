@@ -1,6 +1,6 @@
 # Design Philosophy
 
-*Source: [`goal.md`](https://github.com/arunsoman/nirdosha/blob/main/goal.md), the project's research brief.*
+*Source: [`goal.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/goal.md), the project's research brief.*
 
 ## The constraint that shapes everything
 
@@ -59,7 +59,7 @@ not as a safety core with usability bolted on afterward.
 | 12 | Capability-gated access | Proof (statically checked at the call site) | `requires(role/claim: ...)` + `acquire`d `RoleView`/`ClaimView` proofs | — | Runtime role-mapping (app role ↔ IdP role) is still a real lookup, not compile-time-erased |
 
 Row 11 wasn't in the original ten — it was added after a real porting
-exercise ([`PROTOLANG_PORT.md`](https://github.com/arunsoman/nirdosha/blob/main/PROTOLANG_PORT.md))
+exercise ([`PROTOLANG_PORT.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PROTOLANG_PORT.md))
 produced three "Blocked" and four "Rejected" verdicts that all traced back
 to one missing layer: no product types, sum types, or generics. That's the
 project's own discipline in practice — a gap discovered by actually trying
@@ -84,10 +84,10 @@ in the compiler.
 
 ## Further reading
 
-- [`goal.md`](https://github.com/arunsoman/nirdosha/blob/main/goal.md) —
+- [`goal.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/goal.md) —
   the full research brief this page summarizes, including the per-phase
   implementation plan.
-- [`Nirdosha_Unified_Plan.md`](https://github.com/arunsoman/nirdosha/blob/main/Nirdosha_Unified_Plan.md) —
+- [`Nirdosha_Unified_Plan.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/Nirdosha_Unified_Plan.md) —
   how the twelve requirements map onto actual build phases.
-- [`nirdosha_row11_amendment.md`](https://github.com/arunsoman/nirdosha/blob/main/nirdosha_row11_amendment.md) —
+- [`nirdosha_row11_amendment.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/nirdosha_row11_amendment.md) —
   the product/sum-type/generics amendment in full.

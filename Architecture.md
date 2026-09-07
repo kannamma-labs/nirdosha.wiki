@@ -2,7 +2,7 @@
 
 This page describes the real compiler pipeline as implemented in
 `compiler/src/`, not an idealized diagram — every stage below is a named
-file you can open, and [`compiler/src/INDEX.md`](https://github.com/arunsoman/nirdosha/blob/main/compiler/src/INDEX.md)
+file you can open, and [`compiler/src/INDEX.md`](https://github.com/kannamma-labs/nirdosha/blob/main/crates/compiler/src/INDEX.md)
 is the maintained structural index into the largest of them (line numbers
 for every major function).
 
@@ -53,7 +53,7 @@ asserted by re-reading the hand-written parser:
 
 Top-level: `item ::= fn_decl | struct_decl | enum_decl | screen_decl |
 dashboard_decl`. The full EBNF lives in
-[`GRAMMAR.md`](https://github.com/arunsoman/nirdosha/blob/main/GRAMMAR.md).
+[`GRAMMAR.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/GRAMMAR.md).
 Notable choices: no statement separators (see above); keyword-heavy over
 symbol-heavy syntax (aids LLM reliability); construction is an ordinary
 call (a `struct`'s name is its own positional constructor via `Expr::Call`,
@@ -154,10 +154,10 @@ calling `libm`/`printf` directly rather than reimplementing them in IR.
 
 ## Further reading
 
-- [`compiler/src/INDEX.md`](https://github.com/arunsoman/nirdosha/blob/main/compiler/src/INDEX.md) —
+- [`compiler/src/INDEX.md`](https://github.com/kannamma-labs/nirdosha/blob/main/crates/compiler/src/INDEX.md) —
   line-numbered index of every major struct/function in the largest source
   files; the durable ground truth when this page's summary drifts.
-- [`GRAMMAR.md`](https://github.com/arunsoman/nirdosha/blob/main/GRAMMAR.md) —
+- [`GRAMMAR.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/GRAMMAR.md) —
   the full EBNF.
-- [`LANGUAGE.md`](https://github.com/arunsoman/nirdosha/blob/main/LANGUAGE.md) —
+- [`LANGUAGE.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/LANGUAGE.md) —
   the authoritative feature reference (see also [Language Features](Language-Features)).

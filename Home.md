@@ -6,7 +6,7 @@ of a stated set of faults (no GC, no data races, no deadlocks, no
 integer/buffer overflow), with a grammar an LLM sampler can be constrained
 to never emit invalid syntax for in the first place.
 
-The [README](https://github.com/arunsoman/nirdosha#readme) is the pitch and
+The [README](https://github.com/kannamma-labs/nirdosha#readme) is the pitch and
 the quick start. **This wiki is the substance behind it** — the design
 rationale, the compiler architecture, and, page by page, the actual
 mechanism and evidence behind every claim the README makes. Nothing here is

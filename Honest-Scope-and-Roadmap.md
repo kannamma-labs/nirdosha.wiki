@@ -11,8 +11,10 @@ inference, `struct`/`enum`/`match`/generics, `Option`/`Result` prelude,
 `Vector`/`Matrix` linalg (compiled), `str`/`tcp`/`connect`/`listen`/
 `accept` (compiled), `box`/`&`/`*` (compiled), deterministic RNG,
 identity/role/claim, structured diagnostics, the UI engine (`emit-ui`/
-`serve`), project scaffolding (`init`), the GBNF artifact, the benchmark
-harness.
+`serve`), UI catalog extensibility — `render: "chart"`'s grammar-of-
+graphics config and Cargo-discovered UI-plugin components (see
+[The UI Engine](UI-Engine)'s "Extending the catalog") — project
+scaffolding (`init`), the GBNF artifact, the benchmark harness.
 
 ## Interpreter-only (rejected at compile time, not mis-compiled)
 
@@ -45,14 +47,22 @@ not a current claim. See [Design Philosophy](Design-Philosophy) row 10.
   --db` already provides real sorting/search/pagination unconditionally
   per struct — see [The UI Engine](UI-Engine) — these two keys specifically
   remain parsed but inert).
+- A UI-plugin component only ever contributes a single `layout` widget
+  kind today, not a full typed catalog entry (a new chart mark/control
+  type, a GBNF fragment) — see [The UI Engine](UI-Engine)'s "Extending
+  the catalog".
+- Cargo-driven discovery for *native builtins* (a different, harder
+  problem than the UI-component discovery above, since a native builtin
+  crosses a real ABI boundary that needs building and linking) remains
+  unbuilt.
 
 For precise syntax and semantics, the compiler sources under
-[`compiler/`](https://github.com/arunsoman/nirdosha/tree/main/compiler)
+[`compiler/`](https://github.com/kannamma-labs/nirdosha/tree/main/crates/compiler)
 are the authoritative reference.
 
 ## Where the live roadmap lives
 
-- [`PUBLIC_ROADMAP.md`](https://github.com/arunsoman/nirdosha/blob/main/PUBLIC_ROADMAP.md) —
+- [`PUBLIC_ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PUBLIC_ROADMAP.md) —
   the scannable version.
-- [`ROADMAP.md`](https://github.com/arunsoman/nirdosha/blob/main/ROADMAP.md) —
+- [`ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/ROADMAP.md) —
   the full internal tracker with verification detail.

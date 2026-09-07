@@ -4,7 +4,7 @@
 Not yet. It's an active research prototype. Many safety properties are
 proven today; others are explicitly marked aspirational — see
 [Honest Scope & Roadmap](Honest-Scope-and-Roadmap) and
-[`ROADMAP.md`](https://github.com/arunsoman/nirdosha/blob/main/ROADMAP.md)
+[`ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/ROADMAP.md)
 for the full status.
 
 **Why not just use Rust?**
@@ -29,29 +29,29 @@ Run `nirdosha <file.nir> --format=json` and paste the `Diagnostic` JSON
 into a GitHub issue. If it's a security issue (a type-checker/ownership
 soundness hole, an auth bypass, anything that breaks a safety guarantee
 this project claims), see
-[SECURITY.md](https://github.com/arunsoman/nirdosha/blob/main/SECURITY.md)
+[SECURITY.md](https://github.com/kannamma-labs/nirdosha/blob/main/SECURITY.md)
 instead — report it privately, not as a public issue.
 
 **How can I contribute?**
-See [CONTRIBUTING.md](https://github.com/arunsoman/nirdosha/blob/main/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/kannamma-labs/nirdosha/blob/main/CONTRIBUTING.md).
 Docs, examples, and `.nir` test cases are the fastest way to start.
 
 **Where's the roadmap?**
-[`PUBLIC_ROADMAP.md`](https://github.com/arunsoman/nirdosha/blob/main/PUBLIC_ROADMAP.md)
-for the scannable version; [`ROADMAP.md`](https://github.com/arunsoman/nirdosha/blob/main/ROADMAP.md)
+[`PUBLIC_ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PUBLIC_ROADMAP.md)
+for the scannable version; [`ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/ROADMAP.md)
 for the full internal tracker with verification detail.
 
 **What's the license?**
-MIT — see [LICENSE](https://github.com/arunsoman/nirdosha/blob/main/LICENSE).
+MIT — see [LICENSE](https://github.com/kannamma-labs/nirdosha/blob/main/LICENSE).
 
 **I'm an LLM being asked to write Nirdosha code — where do I start?**
 Read [LLM Integration](LLM-Integration) first, then use
-[`agent-skills/nirdosha/paste-anywhere-prompt.md`](https://github.com/arunsoman/nirdosha/blob/main/agent-skills/nirdosha/paste-anywhere-prompt.md)
+[`agent-skills/nirdosha/paste-anywhere-prompt.md`](https://github.com/kannamma-labs/nirdosha/blob/main/agent-skills/nirdosha/paste-anywhere-prompt.md)
 if you don't have file access to the repo's `agent-skills/nirdosha/`
 directory directly. It's the same content verified against the real
 compiler, packaged for whichever agentic tool you're running inside of.
 
 **Does sponsoring this project do anything concrete?**
-Yes — see the Sponsor badge in the [README](https://github.com/arunsoman/nirdosha#readme).
+Yes — see the Sponsor badge in the [README](https://github.com/kannamma-labs/nirdosha#readme).
 It funds continued work on exactly the open follow-ups listed in
 [Honest Scope & Roadmap](Honest-Scope-and-Roadmap).

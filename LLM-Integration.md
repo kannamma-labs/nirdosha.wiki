@@ -8,7 +8,7 @@ alone.
 
 ## The seven problems, named honestly
 
-[`nirdosha-agent-api.md`](https://github.com/arunsoman/nirdosha/blob/main/nirdosha-agent-api.md)
+[`nirdosha-agent-api.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/nirdosha-agent-api.md)
 states the problem set this whole integration surface exists to solve, and
 it's worth repeating in full because it's the actual scope, not a
 marketing summary:
@@ -40,7 +40,7 @@ marketing summary:
 | 4. Bolted-on sandboxing | `sandbox`/`stop` — a **real, separate OS process**, and an affine language primitive, not a Docker wrapper around output nobody trusts | **Shipped** | `interpreter.rs::SandboxChild`, a real child-process handle with a genuine `Drop`-driven kill (no zombies even if the handle is never explicitly `stop`ped) |
 | 5. Nondeterministic reruns | `rand_seed` → a from-scratch SplitMix64 RNG with no OS entropy, no hidden global state | **Shipped** | `interpreter.rs::RngState`; `compiler/tests/mission_critical.rs`'s determinism tests; `bench/`'s `run-deterministic` command |
 | 6. All-or-nothing generation | `validate_fragment` → type-check one expression fragment in a given variable-type context, without needing a complete program | **Shipped** | `typeck.rs::FragmentEnv`/`validate_fragment` — the underlying capability behind the agent API's `/v1/validate-fragment` |
-| 7. No domain-progress signal | `bench/` corpus → pass@1 + self-repair rate, feeding each attempt's structured `Diagnostic` back in as the next attempt's context | **Scaffolded, mock models today** | [`bench/`](https://github.com/arunsoman/nirdosha/tree/main/bench)'s `corpus.json` (23 tasks spanning the language's shipped features); wiring a real LLM API is explicitly a distinct, separate piece of work the harness is built to plug into |
+| 7. No domain-progress signal | `bench/` corpus → pass@1 + self-repair rate, feeding each attempt's structured `Diagnostic` back in as the next attempt's context | **Scaffolded, mock models today** | [`bench/`](https://github.com/kannamma-labs/nirdosha/tree/main/crates/bench)'s `corpus.json` (23 tasks spanning the language's shipped features); wiring a real LLM API is explicitly a distinct, separate piece of work the harness is built to plug into |
 
 Six of seven rows are shipped and independently checkable against the
 source files named. The seventh is scaffolded honestly, not claimed done —
@@ -64,7 +64,7 @@ vs. expression continuation) and how the parser resolves it deterministically.
 
 ## The agent-facing HTTP API
 
-[`nirdosha-agent-api.md`](https://github.com/arunsoman/nirdosha/blob/main/nirdosha-agent-api.md)
+[`nirdosha-agent-api.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/nirdosha-agent-api.md)
 specifies a local HTTP API (`http://localhost:7878`) wrapping the
 capabilities above into callable endpoints, grouped by what an agent
 actually needs at each stage of a generate → validate → run → measure
@@ -82,20 +82,20 @@ loop:
   [Design Philosophy](Design-Philosophy))
 
 Every endpoint references something already built or explicitly planned in
-[`Nirdosha_Unified_Plan.md`](https://github.com/arunsoman/nirdosha/blob/main/Nirdosha_Unified_Plan.md);
+[`Nirdosha_Unified_Plan.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/Nirdosha_Unified_Plan.md);
 nothing here is aspirational hand-waving with an endpoint name attached to
 it.
 
 ## Agent skills — the zero-install path, and the evidence it works
 
 You don't need to read `LANGUAGE.md` or learn a new syntax to have an LLM
-write real Nirdosha code today. [`agent-skills/nirdosha/`](https://github.com/arunsoman/nirdosha/tree/main/agent-skills/nirdosha)
+write real Nirdosha code today. [`agent-skills/nirdosha/`](https://github.com/kannamma-labs/nirdosha/tree/main/agent-skills/nirdosha)
 packages the rules an LLM needs to get that code right on the first try —
 no GBNF sampler required, just a markdown file most agentic tools already
 know how to read: a Claude Code Skill, an `AGENTS.md` (Codex CLI, Amp, and
 other tools that read that convention), Cursor rules, GitHub Copilot
 instructions, Windsurf, Cline, and — for the true zero-install path —
-[`paste-anywhere-prompt.md`](https://github.com/arunsoman/nirdosha/blob/main/agent-skills/nirdosha/paste-anywhere-prompt.md),
+[`paste-anywhere-prompt.md`](https://github.com/kannamma-labs/nirdosha/blob/main/agent-skills/nirdosha/paste-anywhere-prompt.md),
 a self-contained prompt you paste into any chat LLM (ChatGPT, Claude.ai,
 Gemini, ...) with no file access or tool use needed. Every variant is the
 same content verified against the real compiler.

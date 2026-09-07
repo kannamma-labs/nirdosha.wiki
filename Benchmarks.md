@@ -1,8 +1,8 @@
 # Benchmarks
 
 Full methodology and every benchmark's source in
-[`benchmarks/RESULTS.md`](https://github.com/arunsoman/nirdosha/blob/main/benchmarks/RESULTS.md)
-and [`benchmarks/{c,julia,nirdosha}/`](https://github.com/arunsoman/nirdosha/tree/main/benchmarks) —
+[`benchmarks/RESULTS.md`](https://github.com/kannamma-labs/nirdosha/blob/main/benchmarks/RESULTS.md)
+and [`benchmarks/{c,julia,nirdosha}/`](https://github.com/kannamma-labs/nirdosha/tree/main/crates/benchmarks) —
 this page summarizes the numbers and states the caveats up front, the same
 discipline the source doc uses.
 
