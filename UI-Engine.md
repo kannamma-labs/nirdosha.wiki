@@ -7,7 +7,7 @@ for the common case**.
 
 ## Zero-syntax inference
 
-`compiler/src/ui_gen.rs` looks for `list_<struct>`, `create_<struct>`,
+`crates/compiler/src/ui_gen.rs` looks for `list_<struct>`, `create_<struct>`,
 `update_<struct>`, `delete_<struct>`, `get_<struct>`, and
 `stat_<name>`/`chart_<name>` functions and generates a complete HTML/JS
 CRUD app + dashboard from them alone.
@@ -54,17 +54,28 @@ dashboard {
   `min`/`max` must only apply to a numeric field.
 - **Inert to native codegen** — `nirdosha build` compiles a program
   containing `screen`/`dashboard` cleanly (codegen never inspects them).
-  They're consumed only by `nirdosha emit-ui`/`nirdosha serve`.
-- `view`/`edit` (role/claim visibility) and `pattern`/`format`/`min`/`max`
-  (format validation) are enforced for real, both client- and
-  server-side — `serve.rs` is the actual security/validation boundary
-  (`redact_gated_fields`, `check_edit_gates`, `check_field_validations`);
-  the client-side version is cosmetic convenience only.
+  They're consumed only by `nirdosha emit-ui`.
+- **`view`/`edit` (role/claim visibility) and `pattern`/`format`/`min`/`max`
+  (format validation) are client-side hints only right now, not an
+  enforced security boundary.** Older versions of this page credited a
+  `serve.rs` module with enforcing these server-side
+  (`redact_gated_fields`/`check_edit_gates`/`check_field_validations`) —
+  that file, and the live server that ran it, no longer exist (removed
+  with the interpreter). `emit-ui` still emits the hide/disable hints
+  into the generated page, but there's no server left behind them to
+  enforce anything a curious user couldn't just bypass by reading the
+  page source. This is genuinely different from the README's headline
+  field-masking example (`requires(role: ...)` zeroing a struct field on
+  *function return*, inside the compiled binary itself) — that mechanism
+  is real and compiled, independent of `emit-ui`/`screen` entirely; the
+  `screen` DSL's own `view`/`edit` gates are the part that lost server
+  enforcement. See [Honest Scope & Roadmap](Honest-Scope-and-Roadmap).
 - Tracked-but-not-wired (see
-  [`compiler/UI_DSL_TODO.md`](https://github.com/kannamma-labs/nirdosha/blob/main/crates/compiler/UI_DSL_TODO.md)):
-  `paginate`, `searchable`/`sortable` as *DSL keys* — `nirdosha serve --db`
-  already provides real sorting/search/pagination unconditionally per
-  struct via its own table route, independent of these two keys.
+  [`crates/compiler/UI_DSL_TODO.md`](https://github.com/kannamma-labs/nirdosha/blob/main/crates/compiler/UI_DSL_TODO.md)):
+  `paginate`, `searchable`/`sortable` as *DSL keys* — real sorting/
+  search/pagination existed unconditionally per struct via a live
+  server's own table route before the interpreter's removal; that route
+  doesn't exist right now either.
 - Deliberately closed, not a fixed ceiling: four built-in chart shapes
   (inline-SVG `bar_chart`/`graph`/`heatmap`/`timeline`, no Recharts/D3/
   Victory dependency) are joined by `render: "chart"` — a bounded
@@ -131,30 +142,42 @@ builtins* (a different, harder problem), both remain future work.
 
 ## Design tokens: `--theme`
 
-`nirdosha emit-ui`/`serve --theme theme.json` layers a full design system
-on the baked-in Material Design 3 defaults — brand/neutral color ramps,
-fonts, radius, shadow, density, real entrance/hover/press animations,
-three dark-mode strategies, and CSS-only layout shell variants
-(`LANGUAGE.md` §11b). Every section is optional; a program with no
-`--theme` renders exactly as before this existed. `nirdosha serve`
-re-reads the file on a TTL, so a redeployed theme takes effect without
-restarting the server.
+`nirdosha emit-ui --theme theme.json` layers a full design system on the
+baked-in Material Design 3 defaults — brand/neutral color ramps, fonts,
+radius, shadow, density, real entrance/hover/press animations, three
+dark-mode strategies, and CSS-only layout shell variants (`LANGUAGE.md`
+§11b). Every section is optional; a program with no `--theme` renders
+exactly as before this existed. This is a static, build-time layering —
+there's no live server to re-read the file on a TTL right now; a
+redeployed theme means re-running `emit-ui`.
 
-## Serving
+## Serving — not currently available
 
-`nirdosha serve <file.nir>` runs a `tiny_http` server exposing the
-inferred functions as a JSON API (`POST /api/<fn>`), with optional OIDC
-JWKS/issuer/audience gating — the same identity primitives as
-[Language Features](Language-Features), applied to HTTP.
+There is no `nirdosha serve` subcommand in this binary right now (removed
+along with the interpreter). A previous version of this page described
+one running a `tiny_http` server exposing the inferred functions as a
+JSON API (`POST /api/<fn>`) with OIDC JWKS/issuer/audience gating — that
+was real when the interpreter existed, and is documented as a real design
+target for a *compiled* replacement, but nothing in this repository
+implements it today. See [Honest Scope & Roadmap](Honest-Scope-and-Roadmap)
+and [`PUBLIC_ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PUBLIC_ROADMAP.md)
+for the current, exact status.
 
 ## Why this matters for an agent
 
 The zero-syntax path means an LLM asked for "a CRUD app over `Product`"
-doesn't need to also generate any UI code, HTML, or client-side validation
-logic — it writes `struct Product` and five naming-convention functions,
-and a working, role-gated, themeable web app falls out. The demo referenced
-in the README (`examples/vendor_ops.nir`, 334 lines, zero UI code) is the
-concrete proof: a themed dashboard, a sortable/searchable table, and a
-role-gated approval action, all derived, all enforced server-side — not
-generated client JS that a curious user could bypass by reading the page
-source.
+doesn't need to also generate any UI code or HTML — it writes `struct
+Product` and five naming-convention functions, and a working, themeable
+static page falls out. What that page can honestly claim today is
+narrower than an older version of this section implied: it's real,
+generated, and — for whatever role-gated *function-level* logic the
+program itself compiles (`requires(role: ...)`, field masking on
+return) — genuinely safe underneath, independent of any UI. What it
+*isn't*, right now, is a page whose own `view`/`edit`/validation hints
+are enforced by anything other than the client-side JS itself — a
+curious user reading the generated page's own source can see exactly
+what those hints do and don't stop them from doing, and that's an
+accurate read of the current state, not a bug in the generated code.
+See "Extending the catalog" above and
+[Honest Scope & Roadmap](Honest-Scope-and-Roadmap) for the fuller
+picture of what's compiled vs. not right now.

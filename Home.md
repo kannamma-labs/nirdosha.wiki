@@ -41,10 +41,10 @@ that matters to you is different from a human evaluating a new language:
 - **[Nirdosha vs. Rust, Go, Mojo](Nirdosha-vs-Alternatives)** — a direct
   comparison table and why "just use Rust" isn't the answer to the problem
   this project targets.
-- **[Architecture](Architecture)** — the real compiler pipeline
+- **[Architecture](Architecture)** — the real, compiled-only pipeline
   (`parser.rs` → `typeck.rs` → `ownership.rs` → `refine.rs`/`smt.rs` →
-  `codegen.rs`/`interpreter.rs`), the LL(1) grammar, and the independent
-  tools that cross-check its claims.
+  `codegen.rs`), the LL(1) grammar, and the independent tools that
+  cross-check its claims.
 - **[Language Features](Language-Features)** — the full feature set, mined
   from the implementation, not the design docs.
 - **[The UI Engine](UI-Engine)** — zero-syntax CRUD/dashboard generation
@@ -54,11 +54,11 @@ that matters to you is different from a human evaluating a new language:
 - **[LLM Integration](LLM-Integration)** — the flagship page: what problem
   each mechanism solves for an agent, the evidence it's real, and the
   agent-facing API surface.
-- **[Getting Started](Getting-Started)** — install, build, run, scaffold,
-  serve.
+- **[Getting Started](Getting-Started)** — install, build, generate a UI,
+  scaffold a project.
 - **[Honest Scope & Roadmap](Honest-Scope-and-Roadmap)** — shipped vs.
-  interpreter-only vs. aspirational, stated as one list, plus where to
-  find the live roadmap.
+  not currently running in any form vs. aspirational, stated as one
+  list, plus where to find the live roadmap.
 - **[FAQ](FAQ)**
 
 ---

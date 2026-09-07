@@ -15,20 +15,30 @@ problem — AI agents writing backend code where the grammar itself has to
 make invalid syntax impossible to emit, not just unlikely. If Rust already
 works for you, keep using it.
 
-**What compiles today vs. what only runs in the interpreter?**
-Compiled: numerics, `box`/`&`/`*`, `str`, `tcp`, `Vector`/`Matrix`,
-non-affine `struct`/`enum`/`match`, deterministic RNG. Interpreter-only:
-`spawn`/`chan`, `sandbox`, `db`/`json`/`http`, identity, `transact`,
-`workflow`. A program that avoids the interpreter-only features compiles
-to a native binary; one that doesn't is rejected at compile time, not
-silently mis-compiled. Full list in
-[Honest Scope & Roadmap](Honest-Scope-and-Roadmap).
+**What compiles today vs. what doesn't run at all right now?**
+The tree-walking interpreter was removed entirely (2026-09) — there's no
+interpreted fallback left, so this is no longer "compiled vs.
+interpreted," it's "compiled vs. not currently running in any form."
+Compiled: numerics, `box`/`&`/`*`/`froze`, `str`, `tcp`/`file`,
+`Vector`/`Matrix`, non-affine `struct`/`enum`/`match`, deterministic RNG,
+`spawn`/`thread`/`chan` (no mutex in the language at all), identity
+(`check_role`/field masking/`requires`+`acquire`), `nfr(...)`. Not
+currently running in any form: `sandbox`, `db`/`json`/`http`/`mq`,
+`transact`, `workflow`, and the live (server-backed) half of the UI
+engine. A program using one of the second group is rejected at compile
+time with a named error, not silently mis-compiled. Full list in
+[Honest Scope & Roadmap](Honest-Scope-and-Roadmap) —
+[`PUBLIC_ROADMAP.md`](https://github.com/kannamma-labs/nirdosha/blob/main/docs/PUBLIC_ROADMAP.md)
+for what's landed most recently, since this list moves fast.
 
 **How do I report a bug?**
-Run `nirdosha <file.nir> --format=json` and paste the `Diagnostic` JSON
-into a GitHub issue. If it's a security issue (a type-checker/ownership
-soundness hole, an auth bypass, anything that breaks a safety guarantee
-this project claims), see
+Run the command that failed and paste the exact `nirdosha build`/
+`emit-llvm`/`emit-ui` error text into a GitHub issue — there's no
+`--format=json` flag today (a real, disclosed gap; see
+[LLM Integration](LLM-Integration)), so plain error output is what to
+paste. If it's a security issue (a type-checker/ownership soundness hole,
+an auth bypass, anything that breaks a safety guarantee this project
+claims), see
 [SECURITY.md](https://github.com/kannamma-labs/nirdosha/blob/main/SECURITY.md)
 instead — report it privately, not as a public issue.
 
